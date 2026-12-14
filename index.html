@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>СтройТех — фасады, ДПК и заборы под ключ | Ростов-на-Дону и ЮФО</title>
+  <meta name="description" content="Производство и монтаж фасадных термопанелей, террасной доски ДПК и заборов под ключ в Ростове-на-Дону и по всему ЮФО. Бесплатный выезд инженера и расчёт сметы.">
+  <meta name="theme-color" content="#0e1116">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="СтройТех">
+  <meta property="og:title" content="СтройТех — фасады, ДПК и заборы под ключ">
+  <meta property="og:description" content="Термопанели из мраморной крошки и клинкера, террасная доска ДПК, заборы и ворота. Ростов-на-Дону и ЮФО. Бесплатный расчёт.">
+  <meta property="og:url" content="https://lex39039.github.io/stroytex-menu/">
+  <meta property="og:image" content="https://lex39039.github.io/katalog-mramor22222/main-klinker.jpg">
+  <meta property="og:image:alt" content="Дом с фасадом из термопанелей СтройТех">
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    :root {
+      --bg: #0e1116;
+      --bg-soft: #141922;
+      --card: #181e29;
+      --card-hover: #1e2532;
+      --line: rgba(255, 255, 255, .08);
+      --text: #f4f1ea;
+      --muted: #98a2b3;
+      --gold: #e0b25a;
+      --gold-deep: #c8963e;
+      --gold-soft: rgba(224, 178, 90, .12);
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ---------- Шапка ---------- */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold), var(--gold-deep));
+      display: grid;
+      place-items: center;
+      color: #17130a;
+      box-shadow: 0 6px 16px rgba(224, 178, 90, .25);
+    }
+
+    .brand__mark svg { width: 22px; height: 22px; }
+
+    .brand__name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand__sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: .02em;
+    }
+
+    .top__badge {
+      flex: 0 0 auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid rgba(224, 178, 90, .35);
+      background: var(--gold-soft);
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #1a2029;
+    }
+
+    .hero__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .42;
+      filter: saturate(.9) contrast(1.05);
+    }
+
+    .hero__shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 17, 22, .35) 0%, rgba(14, 17, 22, .72) 55%, rgba(14, 17, 22, .96) 100%),
+        radial-gradient(120% 80% at 85% 10%, rgba(224, 178, 90, .22), transparent 55%);
+    }
+
+    .hero__body {
+      position: relative;
+      padding: 26px 18px 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 7vw, 30px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #c9d1dc;
+      font-size: 14.5px;
+      max-width: 44ch;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:active { transform: scale(.98); }
+
+    .btn--gold {
+      background: linear-gradient(145deg, #edc26c, var(--gold-deep));
+      color: #1a1408;
+      box-shadow: 0 10px 24px rgba(224, 178, 90, .28);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, .05);
+      border-color: rgba(255, 255, 255, .14);
+      color: var(--text);
+    }
+
+    .hero__actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .stat { text-align: center; }
+
+    .stat b {
+      display: block;
+      font-size: 17px;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .stat span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ---------- Секции ---------- */
+    .section { margin-top: 26px; }
+
+    .section__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section__title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .section__hint {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cards { display: grid; gap: 10px; }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+
+    .card:active {
+      transform: scale(.985);
+      background: var(--card-hover);
+      border-color: rgba(224, 178, 90, .35);
+    }
+
+    .card__icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 178, 90, .22);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .card__text { flex: 1 1 auto; min-width: 0; }
+
+    .card__title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .card__desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .card__arrow {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-size: 18px;
+      opacity: .85;
+    }
+
+    /* ---------- Баннер калькулятора ---------- */
+    .promo {
+      position: relative;
+      overflow: hidden;
+      margin-top: 26px;
+      padding: 20px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(224, 178, 90, .35);
+      background:
+        radial-gradient(120% 100% at 100% 0%, rgba(224, 178, 90, .22), transparent 60%),
+        linear-gradient(160deg, #1b2230, #131820);
+      box-shadow: var(--shadow);
+    }
+
+    .promo__tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #1a1408;
+      background: var(--gold);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .promo h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .promo p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #c9d1dc;
+    }
+
+    /* ---------- Преимущества ---------- */
+    .features {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 13.5px;
+      color: #d5dbe4;
+      line-height: 1.45;
+    }
+
+    .features li b { color: var(--text); }
+
+    .features .dot {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* ---------- Контакты ---------- */
+    .phones {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .phone__icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    .phone__label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .phone__num {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .contact-actions .btn { min-height: 48px; font-size: 14px; padding: 10px 12px; }
+
+    .portal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      border: 1px dashed rgba(224, 178, 90, .35);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .portal span:last-child { color: var(--gold); }
+
+    /* ---------- Подвал ---------- */
+    footer {
+      margin-top: 30px;
+      padding: 18px 0 calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer b { color: var(--gold); font-weight: 700; }
+
+    @media (min-width: 520px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+      .hero__body { padding: 30px 22px 22px; }
+      .promo { padding: 24px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Шапка -->
+    <header class="top">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5 12 4l9 7.5"/>
+            <path d="M5.5 10.5V20h13v-9.5"/>
+            <path d="M10 20v-5h4v5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand__name">СтройТех</div>
+          <div class="brand__sub">Ростов-на-Дону и ЮФО</div>
+        </div>
+      </div>
+      <div class="top__badge">Под ключ</div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <img class="hero__img" src="https://lex39039.github.io/katalog-mramor22222/main-klinker.jpg" alt="Фасад дома из термопанелей СтройТех" loading="eager" decoding="async">
+      <div class="hero__shade"></div>
+      <div class="hero__body">
+        <div class="eyebrow">🏗 Производство • Доставка • Монтаж</div>
+        <h1>Фасады, террасы и заборы <span>под ключ</span></h1>
+        <p>Термопанели из мраморной крошки и клинкера, террасная доска ДПК, заборы и ворота. Бесплатный выезд инженера на замер.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="https://fusion2van.github.io/rocket-frame/" data-external>🚀 Открыть 3D-конструктор дома</a>
+          <a class="btn btn--ghost" href="https://t.me/M_lexxx" data-telegram>📞 Бесплатный расчёт</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>50 лет</b><span>гарантия на фасад</span></div>
+          <div class="stat"><b>25+ лет</b><span>срок службы ДПК</span></div>
+          <div class="stat"><b>15 мин</b><span>расчёт сметы</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="section" id="catalog">
+      <div class="section__head">
+        <h2 class="section__title">📂 Каталог материалов</h2>
+        <span class="section__hint">цены и характеристики</span>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="https://lex39039.github.io/katalog-mramor22222/" data-external>
+          <div class="card__icon" aria-hidden="true">🧱</div>
+          <div class="card__text">
+            <div class="card__title">Термопанели из мраморной крошки</div>
+            <div class="card__desc">Натуральная мраморная крошка (Польша), ППС ГОСТ / ППУ F300</div>
+          </div>
+          <div class="card__arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="card" href="https://lex39039.github.io/katalog-fasad-klinker/" data-external>
+          <div class="card__icon" aria-hidden="true">🧱</div>
+          <div class="card__text">
+            <div class="card__title">Термопанели из натурального клинкера</div>
+            <div class="card__desc">Фактурный клинкер, гарантия до 50 лет</div>
+          </div>
+          <div class="card__arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="card" href="https://lex39039.github.io/katakog-dpk-haus/" data-external>
+          <div class="card__icon" aria-hidden="true">🪵</div>
+          <div class="card__text">
+            <div class="card__title">Террасная доска и рейка ДПК</div>
+            <div class="card__desc">POLYWOOD™, влагостойкость 100%, срок службы от 25 лет</div>
+          </div>
+          <div class="card__arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="card" href="https://zabor-vorota161.ru" data-external>
+          <div class="card__icon" aria-hidden="true">🚧</div>
+          <div class="card__text">
+            <div class="card__title">Заборы и ворота под ключ</div>
+            <div class="card__desc">3D-сетка, жалюзи, ранчо, ДПК и МПК</div>
+          </div>
+          <div class="card__arrow" aria-hidden="true">→</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3D-конструктор -->
+    <section class="promo">
+      <span class="promo__tag">Rocket Frame</span>
+      <h2>🧮 3D-конструктор «Построй свой дом»</h2>
+      <p>Соберите каркасный дом по шагам, покрутите 3D-модель, выберите обшивку, окна и крышу — и узнайте стоимость материалов.</p>
+      <a class="btn btn--gold" href="https://fusion2van.github.io/rocket-frame/" data-external>🚀 Запустить конструктор</a>
+    </section>
+
+    <!-- О компании -->
+    <section class="section" id="about">
+      <div class="section__head">
+        <h2 class="section__title">🛠 О компании и монтаже</h2>
+      </div>
+      <ul class="features">
+        <li><span class="dot">1</span><span><b>Фасадные термопанели:</b> натуральная мраморная крошка (Польша) и клинкер, утеплитель ППС ГОСТ / ППУ F300, гарантия до 50 лет.</span></li>
+        <li><span class="dot">2</span><span><b>Террасная доска ДПК (POLYWOOD™):</b> срок службы от 25 лет, 100% влагостойкость.</span></li>
+        <li><span class="dot">3</span><span><b>Заборы и ворота:</b> 3D-сетка, жалюзи, ранчо, ДПК и МПК.</span></li>
+        <li><span class="dot">4</span><span><b>Полный цикл:</b> бесплатный выезд инженера на замер, точный расчёт сметы, доставка и монтаж по Ростову-на-Дону и ЮФО.</span></li>
+      </ul>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <div class="section__head">
+        <h2 class="section__title">📞 Связаться с нами</h2>
+        <span class="section__hint">бесплатный замер</span>
+      </div>
+
+      <div class="phones">
+        <a class="phone" href="tel:+79281647988">
+          <div class="phone__icon" aria-hidden="true">🏠</div>
+          <div>
+            <div class="phone__label">Фасады и термопанели</div>
+            <div class="phone__num">+7 (928) 164-79-88</div>
+          </div>
+        </a>
+        <a class="phone" href="tel:+79000743258">
+          <div class="phone__icon" aria-hidden="true">🚧</div>
+          <div>
+            <div class="phone__label">ДПК, заборы и ворота</div>
+            <div class="phone__num">+7 (900) 074-32-58</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn--gold" href="https://t.me/M_lexxx" data-telegram>✈️ Telegram</a>
+        <a class="btn btn--ghost" href="https://wa.me/79281647988" data-external>💬 WhatsApp</a>
+      </div>
+
+      <a class="portal" href="https://дон-строй-инфо.рф" data-external>
+        <span>🏗 Строительный портал Ростова</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer>
+      <b>СтройТех</b> — производство и монтаж под ключ<br>
+      Ростов-на-Дону и ЮФО • Ежедневно 8:00–20:00
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+      if (tg) {
+        try { tg.ready(); } catch (e) {}
+        try { tg.expand(); } catch (e) {}
+        try { tg.setHeaderColor('#0e1116'); } catch (e) {}
+        try { tg.setBackgroundColor('#0e1116'); } catch (e) {}
+        try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+      }
+
+      // Внешние ссылки открываем через встроенный браузер Telegram,
+      // чтобы покупатель не терял окно Mini App.
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('a[data-external], a[data-telegram]') : null;
+        if (!link || !tg) return;
+
+        var url = link.getAttribute('href');
+        if (!url) return;
+
+        try {
+          if (link.hasAttribute('data-telegram') && tg.openTelegramLink) {
+            event.preventDefault();
+            tg.openTelegramLink(url);
+            return;
+          }
+          if (link.hasAttribute('data-external') && tg.openLink) {
+            event.preventDefault();
+            tg.openLink(url, { try_instant_view: false });
+          }
+        } catch (e) {
+          // Если WebApp API недоступен — сработает обычный переход по ссылке.
+        }
+      }, false);
+    })();
+  </script>
+</body>
+</html>
