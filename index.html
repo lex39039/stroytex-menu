@@ -263,6 +263,8 @@
     .cards { display: grid; gap: 10px; }
 
     .card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -270,13 +272,92 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .2s ease;
+    }
+
+    /* Лёгкий блик, подсказывающий кликабельность */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .06) 50%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform .6s ease;
+      pointer-events: none;
     }
 
     .card:active {
       transform: scale(.985);
       background: var(--card-hover);
       border-color: rgba(224, 178, 90, .35);
+    }
+
+    .card:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        background: var(--card-hover);
+        border-color: rgba(224, 178, 90, .45);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .35), 0 0 0 1px rgba(224, 178, 90, .12);
+      }
+
+      .card:hover::before { transform: translateX(120%); }
+
+      .card:hover .card__icon { transform: scale(1.06); }
+
+      .card:hover .card__arrow { transform: translateX(4px); opacity: 1; }
+    }
+
+    .card:active .card__arrow { transform: translateX(4px); opacity: 1; }
+
+    /* Приоритетный пункт каталога */
+    .card--featured {
+      background:
+        radial-gradient(120% 140% at 100% 0%, rgba(224, 178, 90, .16), transparent 55%),
+        linear-gradient(160deg, #1c2330, #171c26);
+      border-color: rgba(224, 178, 90, .55);
+      animation: cardGlow 3.2s ease-in-out infinite;
+    }
+
+    .card--featured::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #f0c674, var(--gold-deep));
+      pointer-events: none;
+    }
+
+    @keyframes cardGlow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(224, 178, 90, .18), 0 6px 18px rgba(224, 178, 90, .10); }
+      50% { box-shadow: 0 0 0 1px rgba(224, 178, 90, .42), 0 8px 26px rgba(224, 178, 90, .24); }
+    }
+
+    .card--featured .card__icon {
+      background: linear-gradient(145deg, rgba(240, 198, 116, .28), rgba(200, 150, 62, .16));
+      border-color: rgba(224, 178, 90, .5);
+      box-shadow: 0 0 14px rgba(224, 178, 90, .22);
+    }
+
+    .card__badge {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #1a1408;
+      background: linear-gradient(145deg, #edc26c, var(--gold-deep));
     }
 
     .card__icon {
@@ -290,6 +371,7 @@
       place-items: center;
       font-size: 22px;
       line-height: 1;
+      transition: transform .18s ease;
     }
 
     .card__text { flex: 1 1 auto; min-width: 0; }
@@ -312,6 +394,7 @@
       color: var(--gold);
       font-size: 18px;
       opacity: .85;
+      transition: transform .18s ease, opacity .18s ease;
     }
 
     /* ---------- Баннер калькулятора ---------- */
@@ -480,6 +563,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
+      .card--featured { animation: none !important; }
+      .card::before { display: none; }
     }
   </style>
 </head>
@@ -534,6 +619,15 @@
       </div>
 
       <div class="cards">
+        <a class="card card--featured" href="https://lex39039.github.io/katalog-termo-minvatq-nord/" data-external>
+          <div class="card__icon" aria-hidden="true">🔥</div>
+          <div class="card__text">
+            <div class="card__title">Термопанели (минвата) <span class="card__badge">Хит</span></div>
+            <div class="card__desc">Базальтовая минвата — тёплый и дышащий фасад</div>
+          </div>
+          <div class="card__arrow" aria-hidden="true">→</div>
+        </a>
+
         <a class="card" href="https://lex39039.github.io/katalog-mramor22222/" data-external>
           <div class="card__icon" aria-hidden="true">🧱</div>
           <div class="card__text">
